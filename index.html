@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b0a">
+<title>The Royal Museum of Kanha Jeevesh</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+:root{--bg:#100b0a;--panel:#1b1210;--gold:#c9a45e;--gold2:#ead5a1;--cream:#eee3cc;--muted:#b9a98d;--red:#4c1718}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#342019 0,#160f0d 38%,#0c0908 100%);color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:19px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");z-index:5}
+button,a{font:inherit}
+button{cursor:pointer}
+.serif{font-family:'Cinzel',serif}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:11px 'Cinzel',serif}
+#entrance{min-height:100svh;display:grid;place-items:center;padding:32px 18px;text-align:center;position:relative;overflow:hidden}
+#entrance:before,#entrance:after{content:"";position:absolute;top:0;bottom:0;width:12%;border:1px solid #8b642d;opacity:.35}
+#entrance:before{left:2%;border-right:0}#entrance:after{right:2%;border-left:0}
+.arch{width:min(850px,94vw);padding:clamp(38px,8vw,90px) 20px;border:1px solid #8c6a38;outline:1px solid #5b4226;outline-offset:8px;position:relative;background:linear-gradient(145deg,rgba(50,29,20,.84),rgba(12,9,8,.96));box-shadow:0 0 90px #000}
+.arch:before,.arch:after{content:"✦";position:absolute;color:var(--gold);font-size:24px}.arch:before{top:14px;left:20px}.arch:after{bottom:14px;right:20px}
+.crown{font-size:48px;color:var(--gold);margin-bottom:18px;text-shadow:0 0 24px #b78b45}
+h1{font:clamp(28px,5vw,56px)/1.25 'Cinzel',serif;letter-spacing:.08em;color:var(--gold2);margin:16px auto;max-width:760px}
+.subtitle{font-style:italic;font-size:clamp(20px,3vw,27px);color:#d4c2a1}
+.rule{width:140px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto}
+.enter{margin-top:28px;padding:15px 32px;border:1px solid var(--gold);background:linear-gradient(#3b281b,#1a100c);color:var(--gold2);font:12px 'Cinzel',serif;letter-spacing:.2em;transition:.3s}
+.enter:hover{background:#6a4925;transform:translateY(-3px);box-shadow:0 8px 28px #000}
+#museum{display:none}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:14px;background:rgba(12,9,8,.94);border-bottom:1px solid #644a2b;backdrop-filter:blur(12px)}
+nav a{color:var(--gold2);text-decoration:none;font:10px 'Cinzel',serif;letter-spacing:.12em;padding:5px 2px}
+nav a:hover{color:white}
+header.hero{text-align:center;padding:76px 20px 55px;background:linear-gradient(180deg,rgba(68,35,23,.45),transparent)}
+header.hero h2{font:clamp(27px,4vw,43px) 'Cinzel',serif;color:var(--gold2);letter-spacing:.1em;margin:12px}
+header.hero p{font-style:italic;color:var(--muted);font-size:22px}
+section{max-width:1120px;margin:auto;padding:65px 22px}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head h2{font:clamp(23px,3vw,34px) 'Cinzel',serif;color:var(--gold2);letter-spacing:.08em;margin:10px 0}
+.section-head p{color:var(--muted);font-style:italic}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:850px;margin:auto}
+.gallery.present{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}
+.frame{padding:10px;background:linear-gradient(135deg,#e2c47d,#6e4c22 30%,#c69b4f 55%,#3e2918 75%,#d6b56f);box-shadow:0 12px 30px #000;position:relative}
+.frame:before{content:"";position:absolute;inset:5px;border:1px solid #f0dca7;pointer-events:none}
+.frame img{display:block;width:100%;height:310px;object-fit:cover;filter:sepia(.22) contrast(1.04);background:#211815}
+.present .frame img{height:280px;filter:sepia(.34) grayscale(.45) contrast(1.08)}
+.plaque{background:#17100d;border:1px solid #9b753c;color:var(--gold2);text-align:center;padding:13px 9px;margin-top:8px}
+.plaque strong{display:block;font:12px 'Cinzel',serif;letter-spacing:.1em}
+.plaque span{display:block;font-style:italic;font-size:17px;color:#c7b28e;margin-top:5px}
+.interlude{text-align:center;max-width:800px;margin:48px auto;color:var(--gold2);font-size:25px;font-style:italic}
+.interlude:before,.interlude:after{content:"✦";color:var(--gold);font-size:13px;margin:0 18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#241813,#120d0b);border:1px solid #76552d;padding:25px 22px;min-height:190px;box-shadow:0 12px 24px #0005}
+.card .symbol{font-size:27px;color:var(--gold);margin-bottom:13px}
+.card h3{font:15px 'Cinzel',serif;color:var(--gold2);letter-spacing:.06em;margin:0 0 10px}
+.card p{margin:0;color:#c9b99d;line-height:1.45}
+.archive{max-width:780px;margin:auto;border-top:1px solid #76552d}
+.archive-item{padding:20px 8px;border-bottom:1px solid #76552d;display:grid;grid-template-columns:120px 1fr;gap:20px}
+.archive-item b{font:11px 'Cinzel',serif;color:var(--gold)}
+.archive-item p{margin:0;color:#d2c2a5;font-style:italic}
+.letter{max-width:760px;margin:auto;padding:clamp(25px,5vw,50px);background:linear-gradient(145deg,#e9d9b7,#cbb58b);color:#2a1b13;box-shadow:0 15px 40px #0008;position:relative}
+.letter:before{content:"";position:absolute;inset:10px;border:1px solid #8b6b3d;pointer-events:none}
+.letter h3{text-align:center;font:18px 'Cinzel',serif;letter-spacing:.08em}
+.letter p{font-size:21px;line-height:1.55}
+.signature{text-align:right;font-style:italic}
+footer{text-align:center;padding:50px 20px;color:#8f7b5b;font:10px 'Cinzel',serif;letter-spacing:.18em;border-top:1px solid #49351f}
+@media(max-width:720px){.gallery,.gallery.present{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery.present .frame:last-child{grid-column:1/-1;max-width:60%;justify-self:center}.frame img,.present .frame img{height:230px}.cards{grid-template-columns:1fr}.archive-item{grid-template-columns:1fr;gap:6px}nav{gap:12px}}
+@media(max-width:420px){.gallery,.gallery.present{grid-template-columns:1fr}.gallery.present .frame:last-child{grid-column:auto;max-width:100%}.frame img,.present .frame img{height:300px}}
+</style>
+</head>
+<body>
+<div id="entrance">
+  <div class="arch">
+    <div class="crown">♛</div>
+    <div class="eyebrow">A living collection • Est. in his 18th year</div>
+    <h1>THE ROYAL MUSEUM<br>OF KANHA JEEVESH</h1>
+    <div class="rule"></div>
+    <p class="subtitle">Founded in Honour of an Extraordinary Life.</p>
+    <button class="enter" onclick="enterMuseum()">ENTER THE MUSEUM</button>
+    <p class="eyebrow" style="margin-top:28px">Admission: One curious heart</p>
+  </div>
+</div>
+<div id="museum">
+<nav>
+  <a href="#welcome">HOME</a><a href="#beginning">THE BEGINNING</a><a href="#heir">THE HEIR TODAY</a>
+  <a href="#greatness">HALL OF GREATNESS</a><a href="#artefacts">ARTEFACTS</a><a href="#archives">ARCHIVES</a><a href="#finale">FINAL EXHIBIT</a>
+</nav>
+<header class="hero" id="welcome">
+  <div class="eyebrow">The Royal Collection • Gallery No. 018</div>
+  <h2>Welcome, Esteemed Visitor</h2>
+  <p>Some lives are lived. Others become legends.</p>
+  <div class="rule"></div>
+  <p style="font-size:18px;max-width:700px;margin:0 auto">Within these halls rests a collection of moments, memories, peculiar treasures and little proofs of a life worth celebrating.</p>
+</header>
+
+<section id="beginning">
+  <div class="section-head"><div class="eyebrow">Exhibition I</div><h2>The Beginning</h2><p>Before the title, before the legends, there was a little boy beginning his story.</p></div>
+  <div class="gallery">
+    <div><div class="frame"><img src="assets/childhood-01.webp" alt="Kanha as a baby"></div><div class="plaque"><strong>THE LITTLE HEIR</strong><span>Long before the title, there was simply a little boy beginning his story.</span></div></div>
+    <div><div class="frame"><img src="assets/childhood-02.webp" alt="Kanha as a baby"></div><div class="plaque"><strong>THE BEGINNING</strong><span>A smile that started a lifetime of happiness.</span></div></div>
+  </div>
+</section>
+<div class="interlude">Years passed. The story changed. The legend continued.</div>
+<section id="heir">
+  <div class="section-head"><div class="eyebrow">Exhibition II</div><h2>The Heir Today</h2><p>Three portraits from the present chapter of the story.</p></div>
+  <div class="gallery present">
+    <div><div class="frame"><img src="assets/present-01.webp" alt="Kanha portrait one"></div><div class="plaque"><strong>THE ENIGMA</strong><span>A little mysterious, always a little ahead.</span></div></div>
+    <div><div class="frame"><img src="assets/present-02.webp" alt="Kanha portrait two"></div><div class="plaque"><strong>THE DREAMER</strong><span>Eyes on the stars, heart full of chaos.</span></div></div>
+    <div><div class="frame"><img src="assets/present-03.webp" alt="Kanha portrait three"></div><div class="plaque"><strong>THE HEIR TODAY</strong><span>Same boy. Bigger dreams.</span></div></div>
+  </div>
+</section>
+
+<section id="greatness">
+  <div class="section-head"><div class="eyebrow">Exhibition III</div><h2>The Hall of Greatness</h2><p>Not all greatness is measured in crowns, medals or monuments.</p></div>
+  <div class="cards">
+    <article class="card"><div class="symbol">♜</div><h3>The Courage of the Crown</h3><p>For standing up for the people who matter, and having the courage to do what feels right.</p></article>
+    <article class="card"><div class="symbol">☼</div><h3>The Light Within</h3><p>For carrying a positive outlook, finding reasons to laugh and bringing a little brightness into ordinary days.</p></article>
+    <article class="card"><div class="symbol">✧</div><h3>The Keeper of Promises</h3><p>For showing up, listening, and making the people around him feel that they are not facing everything alone.</p></article>
+    <article class="card"><div class="symbol">♛</div><h3>The Protective Spirit</h3><p>For looking out for his own and making loyalty feel less like a word and more like an action.</p></article>
+    <article class="card"><div class="symbol">☾</div><h3>The Master of Long Conversations</h3><p>For conversations that stretch for hours, until time quietly forgets to move.</p></article>
+    <article class="card"><div class="symbol">❦</div><h3>The Unrepeatable Original</h3><p>For being entirely, unmistakably himself: a little chaos, a lot of character.</p></article>
+  </div>
+</section>
+
+<section id="artefacts">
+  <div class="section-head"><div class="eyebrow">Exhibition IV</div><h2>The Treasury of Artefacts</h2><p>Objects of no ordinary value. Their worth is measured in memories.</p></div>
+  <div class="cards">
+    <article class="card"><div class="symbol">⌛</div><h3>The Hourglass of Lost Time</h3><p>Represents those legendary conversations that begin casually and somehow last five or six hours.</p></article>
+    <article class="card"><div class="symbol">🛡</div><h3>The Shield of Loyalty</h3><p>A symbol of the way he stands beside the people he cares about, even when it is not easy.</p></article>
+    <article class="card"><div class="symbol">☀</div><h3>The Sunlit Compass</h3><p>For the optimism that helps turn an ordinary day into something a little lighter.</p></article>
+    <article class="card"><div class="symbol">✉</div><h3>The Unsent Letter</h3><p>Stands for all the things siblings understand without needing to explain every single word.</p></article>
+    <article class="card"><div class="symbol">♟</div><h3>The Token of Chaos</h3><p>An officially unofficial award for mischief, jokes, dramatic reactions and keeping life interesting.</p></article>
+    <article class="card"><div class="symbol">❧</div><h3>The Thread of Home</h3><p>A reminder that no matter how far the story travels, there will always be someone cheering from his corner.</p></article>
+  </div>
+</section>
+
+<section id="archives">
+  <div class="section-head"><div class="eyebrow">Exhibition V</div><h2>The Royal Archives</h2><p>Fragments from the record books of a very eventful life.</p></div>
+  <div class="archive">
+    <div class="archive-item"><b>ARCHIVE 001</b><p>“A conversation that lasts five minutes? Not in this kingdom.”</p></div>
+    <div class="archive-item"><b>ARCHIVE 002</b><p>“Official title: Keeper of the Calm. Unofficial title: Participant in the Chaos.”</p></div>
+    <div class="archive-item"><b>ARCHIVE 003</b><p>“Some people become family. Some people become your favourite person to annoy. Occasionally, they are the same person.”</p></div>
+    <div class="archive-item"><b>ARCHIVE 004</b><p>“The royal record confirms: laughter is a recurring event.”</p></div>
+  </div>
+</section>
+
+<section id="finale">
+  <div class="section-head"><div class="eyebrow">The Final Exhibition</div><h2>A Note from the Curator</h2><p>For the person behind the entire collection.</p></div>
+  <div class="letter">
+    <h3>TO THE HEIR OF THIS HOUSE</h3>
+    <p>Dear Kanha,</p>
+    <p>This museum holds photographs, little treasures and stories, but none of them could ever fully capture the person it was made for.</p>
+    <p>Somewhere between the endless conversations, the jokes, the chaos and all the moments when you simply showed up, you became one of the constants in my life. I hope you never forget how much your courage, your loyalty and your ability to find light in things matter.</p>
+    <p>As you step into this next chapter, I hope the world gives you a thousand reasons to be proud of the person you are becoming. And when it doesn't, remember that you will always have a sister in your corner — cheering for you, believing in you, and probably annoying you along the way.</p>
+    <p>Happy 18th, Kanha. May the story ahead be even greater than the legend so far.</p>
+    <p class="signature">With love,<br>Anushka Jha</p>
+  </div>
+</section>
+<footer>THE ROYAL MUSEUM OF KANHA JEEVESH • ESTABLISHED IN HIS 18TH YEAR<br><br>END OF EXHIBITION — THE STORY CONTINUES</footer>
+</div>
+<script>
+function enterMuseum(){
+  document.getElementById('entrance').style.display='none';
+  document.getElementById('museum').style.display='block';
+  window.scrollTo({top:0,behavior:'instant'});
+}
+</script>
+</body>
+</html>
